@@ -72,11 +72,11 @@ export class SoumettreCandidature implements OnInit {
         typesMobilite: this.candidatureForm.get('mobiliteType')?.value
       };
       this.candidatureService.ajouter(nouvelleCandidature);
-      this.router.navigate(['/client/resultat']);
+      this.router.navigate(['/client/candidat/resultat']);
     }
   }
 
   annuler(): void {
-    this.router.navigate(['/client/formation']);
+    this.router.navigate(['/client/candidat/formation']);
   }
 }

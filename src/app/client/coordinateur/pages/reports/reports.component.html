@@ -1,0 +1,161 @@
+<section class="page-title">
+  <h1>Rapports et Statistiques</h1>
+  <p>Analyses detaillees et exports de donnees</p>
+</section>
+
+<section class="stats-row">
+  <article class="small-card"><p>Total Candidatures</p><strong>{{ stats.totalApplications }}</strong></article>
+  <article class="small-card"><p>Acceptees</p><strong class="green">{{ stats.acceptedApplications }}</strong></article>
+  <article class="small-card"><p>Refusees</p><strong class="red">{{ statusSummary[4].value }}</strong></article>
+  <article class="small-card"><p>En Attente</p><strong>{{ statusSummary[0].value }}</strong></article>
+  <article class="small-card"><p>Taux d'Acceptation</p><strong class="blue">{{ acceptanceRate }}%</strong></article>
+</section>
+
+<section class="panel">
+  <h3>Export de Donnees</h3>
+  <p class="panel-subtitle">Telechargez les rapports dans differents formats</p>
+
+  <div class="export-grid">
+    <article class="export-card">
+      <h4>Rapport Complet</h4>
+      <p>Toutes les candidatures avec details complets</p>
+      <div class="actions">
+        <button type="button" (click)="exportReport('complet', 'Excel')">Excel</button>
+        <button type="button" class="secondary-btn" (click)="exportReport('complet', 'PDF')">PDF</button>
+      </div>
+    </article>
+
+    <article class="export-card">
+      <h4>Statistiques</h4>
+      <p>Graphiques et analyses detaillees</p>
+      <div class="actions">
+        <button type="button" (click)="exportReport('statistiques', 'Excel')">Excel</button>
+        <button type="button" class="secondary-btn" (click)="exportReport('statistiques', 'PDF')">PDF</button>
+      </div>
+    </article>
+
+    <article class="export-card">
+      <h4>Entretiens</h4>
+      <p>Planning et compte-rendus d'entretiens</p>
+      <div class="actions">
+        <button type="button" (click)="exportReport('entretiens', 'Excel')">Excel</button>
+        <button type="button" class="secondary-btn" (click)="exportReport('entretiens', 'PDF')">PDF</button>
+      </div>
+    </article>
+  </div>
+
+  @if (exportMessage) {
+    <div class="message-box">{{ exportMessage }}</div>
+  }
+</section>
+
+<section class="charts-grid">
+  <article class="panel">
+    <h3>Repartition par Statut</h3>
+    <p class="panel-subtitle">Distribution des candidatures</p>
+
+    <div class="pie-area">
+      <div class="pie-label top-left">Preselectionne: 1</div>
+      <div class="pie-label top-right">En attente: 1</div>
+      <div class="pie-chart status-pie"></div>
+      <div class="pie-label bottom-left">Accepte: 1</div>
+      <div class="pie-label bottom-right">Refuse: 1</div>
+    </div>
+  </article>
+
+  <article class="panel">
+    <h3>Types de Mobilite</h3>
+    <p class="panel-subtitle">Repartition etudiant / enseignement</p>
+
+    <div class="pie-area">
+      <div class="pie-label left-center">Etudiant: {{ mobilitySummary.student }}</div>
+      <div class="pie-chart mobility-pie"></div>
+      <div class="pie-label right-center">Enseignement: {{ mobilitySummary.teaching }}</div>
+    </div>
+  </article>
+</section>
+
+<section class="charts-grid">
+  <article class="panel">
+    <h3>Candidatures par Pays</h3>
+    <p class="panel-subtitle">Distribution geographique</p>
+
+    <div class="country-chart">
+      @for (country of countryStats; track country.country) {
+        <div class="country-column">
+          <div class="country-bars">
+            <div class="country-bar blue-bar" [style.height]="getCountryBarHeight(country.applications)"></div>
+            <div class="country-bar green-bar" [style.height]="getCountryPlaceHeight(country.places)"></div>
+          </div>
+          <strong>{{ country.applications }}</strong>
+          <span>{{ country.country }}</span>
+        </div>
+      }
+    </div>
+
+    <div class="legend">
+      <span><i class="blue-dot"></i> Candidatures</span>
+      <span><i class="green-dot"></i> Places disponibles</span>
+    </div>
+  </article>
+
+  <article class="panel">
+    <h3>Evolution Mensuelle</h3>
+    <p class="panel-subtitle">Candidatures et acceptations</p>
+
+    <div class="line-chart-box">
+      <div class="y-axis">
+        <span>24</span>
+        <span>18</span>
+        <span>12</span>
+        <span>6</span>
+        <span>0</span>
+      </div>
+
+      <div class="chart-area">
+        <div class="grid-line"></div>
+        <div class="grid-line"></div>
+        <div class="grid-line"></div>
+        <div class="grid-line"></div>
+        <svg viewBox="0 0 370 170" class="line-svg" preserveAspectRatio="none">
+          <polyline [attr.points]="getReportPolyline('candidatures')" fill="none" stroke="#2563eb" stroke-width="3"></polyline>
+          <polyline [attr.points]="getReportPolyline('acceptations')" fill="none" stroke="#10b981" stroke-width="3"></polyline>
+        </svg>
+
+        <div class="months">
+          <span>Janvier</span>
+          <span>Fevrier</span>
+          <span>Mars</span>
+          <span>Avril</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><i class="blue-dot"></i> Candidatures</span>
+      <span><i class="green-dot"></i> Acceptations</span>
+    </div>
+  </article>
+</section>
+
+<section class="panel">
+  <h3>Statistiques Detaillees</h3>
+
+  <div class="detail-stats">
+    <div class="detail-card blue-soft">
+      <p>Programmes Actifs</p>
+      <strong>{{ stats.activePrograms }}</strong>
+      <span>Destinations disponibles</span>
+    </div>
+    <div class="detail-card purple-soft">
+      <p>Entretiens Planifies</p>
+      <strong>{{ stats.totalInterviews }}</strong>
+      <span>Total d'entretiens</span>
+    </div>
+    <div class="detail-card green-soft">
+      <p>Taux de Reussite</p>
+      <strong>{{ acceptanceRate }}%</strong>
+      <span>Candidatures acceptees</span>
+    </div>
+  </div>
+</section>

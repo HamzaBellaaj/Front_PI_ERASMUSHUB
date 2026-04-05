@@ -1,6 +1,6 @@
 import { Entretien } from './InterfaceEntretien';
 
-export type StatutCandidature = 'en-attente' | 'entretien-planifie' | 'accepte' | 'refuse';
+export type StatutCandidature = 'en-attente' | 'preselectionne' | 'entretien-planifie' | 'accepte' | 'refuse';
 
 export interface Candidature {
   id: number;

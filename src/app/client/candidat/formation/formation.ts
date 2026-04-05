@@ -22,7 +22,7 @@ export class FormationComponent implements OnInit {
   }
 
   voirDetails(id: number): void {
-    this.router.navigate(['/client/formation/voir-details', id]);
+    this.router.navigate(['/client/candidat/formation/voir-details', id]);
   }
 
   avezCandidature(formationId: number): boolean {

@@ -1,0 +1,130 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.topbar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.brand,
+.header-right,
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon,
+.profile-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+}
+
+.brand-icon {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.profile-avatar {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.brand-title,
+.brand-subtitle,
+.profile-name,
+.profile-role {
+  margin: 0;
+}
+
+.brand-title,
+.profile-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.brand-subtitle,
+.profile-role {
+  font-size: 0.65rem;
+  color: #64748b;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.menu-link {
+  color: #374151;
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+
+.active-link {
+  color: #2563eb;
+}
+
+.notif {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+}
+
+.notif-icon {
+  font-size: 0.9rem;
+}
+
+.notif-count {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 0.6rem;
+  display: grid;
+  place-items: center;
+}
+
+.page-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px 28px 36px;
+}
+
+@media (max-width: 900px) {
+  .topbar-inner,
+  .page-shell {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .topbar-inner {
+    flex-wrap: wrap;
+  }
+
+  .menu {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+}

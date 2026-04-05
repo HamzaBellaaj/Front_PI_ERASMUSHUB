@@ -33,11 +33,11 @@ export class VoirDetails implements OnInit {
 
   postuler(): void {
     if (this.formation) {
-      this.router.navigate(['/client/formation/soumettre-candidature', this.id]);
+      this.router.navigate(['/client/candidat/formation/soumettre-candidature', this.id]);
     }
   }
 
   retour(): void {
-    this.router.navigate(['/client/formation']);
+    this.router.navigate(['/client/candidat/formation']);
   }
 }

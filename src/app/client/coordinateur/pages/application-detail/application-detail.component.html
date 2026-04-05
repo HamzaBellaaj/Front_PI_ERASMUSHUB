@@ -1,0 +1,137 @@
+@if (application) {
+  <a routerLink="/client/coordinateur/supervision" class="back-link">Retour aux candidatures</a>
+
+  <section class="detail-header">
+    <div>
+      <h1>{{ application.candidateName }}</h1>
+      <p class="program-line">{{ application.programName }}</p>
+    </div>
+    <span class="status-badge" [ngClass]="dataService.getStatusClass(application.status)">
+      {{ dataService.getStatusLabel(application.status) }}
+    </span>
+  </section>
+
+  @if (message) {
+    <div class="message-box">{{ message }}</div>
+  }
+
+  <section class="detail-grid">
+    <div class="left-column">
+      <article class="panel">
+        <h3 class="section-title blue-title">Informations du Candidat</h3>
+        <div class="info-grid">
+          <div class="info-item"><span>Nom complet</span><strong>{{ application.candidateName }}</strong></div>
+          <div class="info-item"><span>Telephone</span><strong>{{ application.phone }}</strong></div>
+          <div class="info-item"><span>Adresse</span><strong>{{ application.address }}</strong></div>
+          <div class="info-item"><span>Nationalite</span><strong>{{ application.nationality }}</strong></div>
+        </div>
+        <div class="date-box">
+          <span>Date de soumission</span>
+          <strong>{{ application.submittedAt }}</strong>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h3 class="section-title purple-title">Documents Deposes</h3>
+        <p class="section-text">Cliquer pour telecharger et consulter</p>
+
+        <div class="doc-list">
+          <div class="doc-item">
+            <div>
+              <span>CV / Curriculum Vitae</span>
+              <small>{{ application.cv }}</small>
+            </div>
+            <button type="button" (click)="downloadDocument(application.cv || 'CV')">Telecharger</button>
+          </div>
+          <div class="doc-item">
+            <div>
+              <span>Lettre de Motivation</span>
+              <small>{{ application.motivationLetter }}</small>
+            </div>
+            <button type="button" (click)="downloadDocument(application.motivationLetter || 'Lettre de Motivation')">Telecharger</button>
+          </div>
+          <div class="doc-item">
+            <div>
+              <span>Releves de Notes</span>
+              <small>{{ application.transcripts }}</small>
+            </div>
+            <button type="button" (click)="downloadDocument(application.transcripts || 'Releves de Notes')">Telecharger</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h3 class="section-title green-title">Evaluation de la Candidature</h3>
+        <label>Note d'evaluation (sur 20)</label>
+        <input type="text" [(ngModel)]="evaluationScore" />
+
+        <label>Notes et Commentaires</label>
+        <textarea rows="4" [(ngModel)]="evaluationNotes"></textarea>
+
+        <button type="button" class="save-btn" (click)="saveEvaluation()">Enregistrer l'Evaluation</button>
+      </article>
+    </div>
+
+    <div class="right-column">
+      <article class="panel">
+        <h3 class="section-title orange-title">Actions</h3>
+        <div class="action-list">
+          <button type="button" class="outline-btn action-button" (click)="openStatusModal()">
+            <span class="button-icon blue-icon">S</span>
+            <span>Changer le Statut</span>
+          </button>
+          <button type="button" class="accept-btn action-button" (click)="quickSetStatus('accepte')">
+            <span class="button-icon accept-icon">+</span>
+            <span>Accepter</span>
+          </button>
+          <button type="button" class="reject-btn action-button" (click)="quickSetStatus('refuse')">
+            <span class="button-icon reject-icon">-</span>
+            <span>Refuser</span>
+          </button>
+          <button type="button" class="outline-btn action-button" (click)="quickSetStatus('entretien_planifie')">
+            <span class="button-icon purple-icon">P</span>
+            <span>Planifier Entretien</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h3 class="section-title blue-title">Programme</h3>
+        <div class="program-info">
+          <span>Nom du programme</span>
+          <strong>{{ application.programName }}</strong>
+          <span>Type de mobilite</span>
+          <strong>{{ application.mobilityType === 'student' ? 'Etudiant' : 'Enseignement' }}</strong>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  @if (showStatusModal) {
+    <section class="modal-backdrop">
+      <div class="modal-card">
+        <button type="button" class="close-btn" (click)="closeStatusModal()">x</button>
+        <h3>Modifier le Statut</h3>
+        <p>Modification manuelle du statut pour {{ application.candidateName }}</p>
+
+        <select [(ngModel)]="selectedStatus">
+          <option value="en_attente">En attente</option>
+          <option value="preselectionne">Preselectionne</option>
+          <option value="entretien_planifie">Entretien planifie</option>
+          <option value="accepte">Accepte</option>
+          <option value="refuse">Refuse</option>
+        </select>
+
+        <div class="warning-box">
+          Attention : En tant que coordinateur, vous pouvez modifier manuellement les statuts.
+          Cette action sera enregistree dans l'historique.
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="outline-btn" (click)="closeStatusModal()">Annuler</button>
+          <button type="button" class="save-dark-btn" (click)="saveStatus()">Confirmer</button>
+        </div>
+      </div>
+    </section>
+  }
+}

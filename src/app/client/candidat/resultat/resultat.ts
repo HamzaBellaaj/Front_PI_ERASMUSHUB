@@ -16,6 +16,7 @@ export class Resultat implements OnInit {
 
   libelles = {
     'en-attente': 'En attente',
+    'preselectionne': 'Présélectionné',
     'entretien-planifie': 'Entretien Planifié',
     'accepte': 'Accepté',
     'refuse': 'Refusé'

@@ -1,0 +1,134 @@
+<section class="page-title">
+  <h1>Tableau de Bord Coordinateur</h1>
+  <p>Vue d'ensemble complete du programme Erasmus+</p>
+</section>
+
+<section class="stats-row">
+  <article class="small-card">
+    <p class="small-label">Total Candidatures</p>
+    <strong>{{ stats.totalApplications }}</strong>
+    <span>Toutes periodes</span>
+  </article>
+
+  <article class="small-card">
+    <p class="small-label">Programmes Actifs</p>
+    <strong>{{ stats.activePrograms }}</strong>
+    <span>Destinations disponibles</span>
+  </article>
+
+  <article class="small-card">
+    <p class="small-label">Acceptees</p>
+    <strong>{{ stats.acceptedApplications }}</strong>
+    <span>Decisions positives</span>
+  </article>
+
+  <article class="small-card">
+    <p class="small-label">Entretiens</p>
+    <strong>{{ stats.totalInterviews }}</strong>
+    <span>Total planifies</span>
+  </article>
+</section>
+
+<section class="grid-two">
+  <article class="panel">
+    <h3>Repartition par Statut</h3>
+    <p class="panel-subtitle">Distribution des candidatures</p>
+
+    <div class="pie-area">
+      <div class="pie-label top-left">Preselectionne: 1</div>
+      <div class="pie-label top-right">En attente: 1</div>
+      <div class="pie-chart"></div>
+      <div class="pie-label bottom-left">Accepte: 1</div>
+      <div class="pie-label bottom-right">Refuse: 1</div>
+    </div>
+  </article>
+
+  <article class="panel">
+    <h3>Evolution des Candidatures</h3>
+    <p class="panel-subtitle">Tendance sur 4 mois</p>
+
+    <div class="line-chart-box">
+      <div class="y-axis">
+        <span>24</span>
+        <span>18</span>
+        <span>12</span>
+        <span>6</span>
+        <span>0</span>
+      </div>
+
+      <div class="chart-area">
+        <div class="grid-line"></div>
+        <div class="grid-line"></div>
+        <div class="grid-line"></div>
+        <div class="grid-line"></div>
+        <svg viewBox="0 0 340 170" class="line-svg" preserveAspectRatio="none">
+          <polyline [attr.points]="getPolylinePoints()" fill="none" stroke="#3b82f6" stroke-width="3"></polyline>
+          <circle cx="30" cy="100" r="4"></circle>
+          <circle cx="120" cy="65" r="4"></circle>
+          <circle cx="210" cy="40" r="4"></circle>
+          <circle cx="300" cy="72" r="4"></circle>
+        </svg>
+
+        <div class="months">
+          <span>Jan</span>
+          <span>Fev</span>
+          <span>Mar</span>
+          <span>Avr</span>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="panel">
+  <h3>Candidatures par Pays</h3>
+  <p class="panel-subtitle">Distribution geographique</p>
+
+  <div class="bar-chart">
+    @for (country of countryStats; track country.country) {
+      <div class="bar-column">
+        <div class="bar-zone">
+          <div class="bar" [style.height]="getBarHeight(country.applications)"></div>
+        </div>
+        <strong class="bar-value">{{ country.applications }}</strong>
+        <span>{{ country.country }}</span>
+        <small class="bar-help">{{ getCountryText(country) }}</small>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="bottom-grid">
+  <article class="panel">
+    <div class="panel-head">
+      <div>
+        <h3>Candidatures Recentes</h3>
+        <p class="panel-subtitle">Dernieres soumissions</p>
+      </div>
+      <a routerLink="/client/coordinateur/supervision" class="small-button">Voir tout</a>
+    </div>
+
+    <div class="recent-list">
+      @for (application of recentApplications; track application.id) {
+        <a class="recent-item" [routerLink]="['/client/coordinateur/supervision', application.id]">
+          <div>
+            <strong>{{ application.candidateName }}</strong>
+            <p>{{ application.programName }}</p>
+          </div>
+          <span class="status-badge" [ngClass]="dataService.getStatusClass(application.status)">
+            {{ dataService.getStatusLabel(application.status) }}
+          </span>
+        </a>
+      }
+    </div>
+  </article>
+
+  <article class="panel">
+    <h3>Actions Rapides</h3>
+    <div class="quick-list">
+      <a routerLink="/client/coordinateur/supervision" class="quick-link">Supervision Globale</a>
+      <a routerLink="/client/coordinateur/rapports" class="quick-link">Generer Rapports</a>
+      <a routerLink="/client/coordinateur/supervision" class="quick-link">Gerer Candidatures</a>
+    </div>
+  </article>
+</section>
